@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مساحة أصالة السمحة ✨</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* ألوان بناتية جديدة (بينك وموف وليلك) */
+    --rose: #ffb6c1; --rose-light: #ffe4e1; --rose-deep: #ff69b4;
+    --lavender: #dda0dd; --lavender-light: #f8f8ff;
+    --peach: #ffdab9; --gold: #ffb347; --white: #ffffff;
+    --sunset1: #ffb6c1; --glass: rgba(255,255,255,0.25);
+    --glass-border: rgba(255,255,255,0.45);
+    --text-dark: #4b0082; --text-mid: #8a2be2; --text-light: #da70d6;
+    --shadow: 0 8px 40px rgba(255,105,180,0.2);
+    --glow: 0 0 30px rgba(255,105,180,0.5);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Poppins', 'Amiri', sans-serif; background: var(--white); color: var(--text-dark); overflow-x: hidden; direction: rtl; }
+
+  /* LOADER */
+  #loader { position: fixed; inset: 0; z-index: 9999; background: linear-gradient(135deg,#2c0735 0%,#4b0082 40%,#1a0520 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 1.2s ease, visibility 1.2s; }
+  #loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+  .loader-stars { position: absolute; inset: 0; overflow: hidden; }
+  .loader-star { position: absolute; width: 2px; height: 2px; background: white; border-radius: 50%; animation: twinkle var(--d,3s) ease-in-out infinite; }
+  @keyframes twinkle { 0%, 100% { opacity: .2; transform: scale(1) } 50% { opacity: 1; transform: scale(1.5) } }
+  .loader-moon { width: 80px; height: 80px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ffd54f, #ff9800); box-shadow: 0 0 40px #ffd54f88, 0 0 80px #ff980044; margin-bottom: 40px; animation: moonGlow 3s ease-in-out infinite; }
+  @keyframes moonGlow { 0%, 100% { box-shadow: 0 0 40px #ffd54f88, 0 0 80px #ff980044 } 50% { box-shadow: 0 0 60px #ffd54fcc, 0 0 120px #ff980066 } }
+  .loader-text { font-family: 'Amiri', serif; font-size: clamp(1.1rem, 4vw, 1.6rem); color: rgba(255,255,255,.9); text-align: center; line-height: 1.8; max-width: 500px; padding: 0 20px; animation: fadeInUp 1.5s ease forwards; }
+  .loader-name { margin-top: 15px; font-family: 'Playfair Display', serif; font-size: clamp(1.4rem, 5vw, 2rem); background: linear-gradient(135deg, var(--rose), var(--gold), var(--lavender)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; animation: fadeInUp 2s ease forwards; }
+  .loader-bar { margin-top: 40px; width: 200px; height: 2px; background: rgba(255,255,255,.1); border-radius: 2px; overflow: hidden; }
+  .loader-progress { height: 100%; background: linear-gradient(90deg, var(--rose), var(--lavender), var(--gold)); animation: loadProgress 2.8s ease forwards; border-radius: 2px; }
+  @keyframes loadProgress { from { width: 0 } to { width: 100% } }
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px) } to { opacity: 1; transform: translateY(0) } }
+
+  /* PARTICLES */
+  #particles-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 14px 28px; background: rgba(255,240,248,.82); backdrop-filter: blur(20px); border-bottom: 1px solid var(--glass-border); display: flex; align-items: center; justify-content: space-between; transition: box-shadow .3s; }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--text-dark); font-style: italic; font-weight: 600; }
+  .nav-links { display: flex; gap: 18px; list-style: none; }
+  .nav-links a { text-decoration: none; font-size: .85rem; color: var(--text-mid); font-weight: 500; transition: color .3s; }
+  .nav-links a:hover { color: var(--rose-deep); }
+  .music-btn { background: var(--glass); border: 1px solid var(--glass-border); border-radius: 50px; padding: 8px 16px; cursor: pointer; font-size: .85rem; color: var(--text-mid); display: flex; align-items: center; gap: 7px; transition: all .3s; font-family: 'Amiri', serif;}
+  .music-btn:hover, .music-btn.playing { background: var(--rose-light); color: var(--rose-deep); border-color: var(--rose-deep); }
+  .music-btn.playing { box-shadow: 0 0 15px rgba(255,105,180,.3); }
+
+  /* HERO */
+  #hero { position: relative; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; padding: 100px 20px 80px; }
+  .hero-bg { position: absolute; inset: 0; background: linear-gradient(160deg, #ffe4e1 0%, #ffb6c1 20%, #e6e6fa 45%, #ffc0cb 65%, #fff0f5 85%, #ffb6c1 100%); animation: heroBgShift 12s ease-in-out infinite alternate; }
+  @keyframes heroBgShift { 0% { filter: hue-rotate(0deg) brightness(1) } 50% { filter: hue-rotate(15deg) brightness(1.05) } 100% { filter: hue-rotate(-10deg) brightness(.98) } }
+  .hero-orb { position: absolute; border-radius: 50%; filter: blur(60px); animation: orbFloat var(--dur,8s) ease-in-out infinite alternate; }
+  .orb1 { width: 400px; height: 400px; background: rgba(255,105,180,.3); top: -100px; right: -100px; --dur: 7s }
+  .orb2 { width: 300px; height: 300px; background: rgba(221,160,221,.35); bottom: -50px; left: -50px; --dur: 9s }
+  .hero-content { position: relative; z-index: 2; text-align: center; max-width: 760px; }
+  .hero-badge { display: inline-block; background: var(--glass); border: 1px solid var(--glass-border); backdrop-filter: blur(10px); border-radius: 50px; padding: 8px 22px; font-size: .85rem; color: var(--text-mid); margin-bottom: 18px; animation: fadeInUp .8s ease both; }
+  .hero-name { font-family: 'Playfair Display', serif; font-size: clamp(3.5rem, 12vw, 7rem); background: linear-gradient(135deg, var(--rose-deep), #c71585, var(--lavender), var(--sunset1)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1.2; margin-bottom: 10px; animation: fadeInUp 1s ease .15s both; filter: drop-shadow(0 4px 20px rgba(255,105,180,.25)); }
+  .hero-title { font-family: 'Amiri', serif; font-size: clamp(1.6rem, 4vw, 2.2rem); color: var(--text-dark); line-height: 1.5; margin-bottom: 18px; animation: fadeInUp 1s ease .3s both; }
+  .hero-sub { font-size: clamp(1.1rem, 2.3vw, 1.2rem); color: var(--text-mid); line-height: 1.9; margin-bottom: 35px; font-family: 'Amiri', serif; animation: fadeInUp 1s ease .45s both; }
+  
+  .friends-badge { display: inline-flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: center; background: rgba(255,255,255,.7); border: 1px solid var(--glass-border); backdrop-filter: blur(12px); border-radius: 20px; padding: 18px 30px; margin-bottom: 30px; box-shadow: var(--shadow); animation: fadeInUp 1s ease .6s both; }
+  .friend-chip { display: flex; align-items: center; gap: 8px; background: linear-gradient(135deg, var(--rose-light), var(--lavender-light)); border-radius: 50px; padding: 8px 18px; font-family: 'Amiri', serif; font-size: 1.1rem; color: var(--text-dark); font-weight: bold;}
+  .friends-label { font-size: .9rem; color: var(--text-dark); font-family: 'Amiri', serif;}
+
+  .proud-btn { display: inline-flex; align-items: center; gap: 12px; background: linear-gradient(135deg, var(--rose-deep), #d87093, var(--lavender)); color: white; border: none; border-radius: 60px; padding: 18px 45px; font-size: 1.1rem; font-weight: 600; cursor: pointer; box-shadow: 0 10px 40px rgba(255,105,180,.35), var(--glow); transition: all .3s; font-family: 'Amiri', serif; animation: fadeInUp 1s ease .75s both; }
+  .proud-btn:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 18px 50px rgba(255,105,180,.45), 0 0 50px rgba(255,182,193,.6); }
+  
+  .burst-container { position: fixed; inset: 0; pointer-events: none; z-index: 500; overflow: hidden; }
+  .burst-particle { position: absolute; font-size: 1.5rem; animation: burst 1.5s ease forwards; pointer-events: none; }
+  @keyframes burst { 0% { transform: translate(0,0) scale(0) rotate(0deg); opacity: 1 } 70% { opacity: 1 } 100% { transform: translate(var(--tx),var(--ty)) scale(1) rotate(var(--r)); opacity: 0 } }
+
+  .support-toast { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%) translateY(20px); z-index: 400; background: white; border-radius: 20px; padding: 20px 35px; box-shadow: 0 20px 60px rgba(255,105,180,.25); text-align: center; max-width: 420px; width: 90%; opacity: 0; transition: all .5s ease; border: 1px solid var(--rose-light); pointer-events: none;}
+  .support-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .support-toast p { font-family: 'Amiri', serif; color: var(--text-dark); font-size: 1.1rem; line-height: 1.6; }
+  
+  .scroll-indicator { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--text-mid); font-size: .8rem; font-family: 'Amiri', serif; animation: bounce 2s ease-in-out infinite; }
+  .scroll-line { width: 2px; height: 50px; background: linear-gradient(to bottom, transparent, var(--rose-deep)); }
+  @keyframes bounce { 0%, 100% { transform: translateX(-50%) translateY(0) } 50% { transform: translateX(-50%) translateY(8px) } }
+
+  section { position: relative; z-index: 1; }
+  .section-header { text-align: center; margin-bottom: 50px; }
+  .section-tag { font-size: 1rem; color: var(--rose-deep); margin-bottom: 10px; font-family: 'Amiri', serif;}
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3rem); color: var(--text-dark); line-height: 1.3; }
+  .section-title em { font-style: italic; color: var(--rose-deep); }
+
+  /* FRIENDS SECTION */
+  #friends-section { padding: 100px 20px; background: linear-gradient(160deg, #fff0f5 0%, #f8f8ff 50%, #fff8f0 100%); }
+  .friends-wall { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+  .friend-card { background: rgba(255,255,255,.8); border: 1px solid rgba(255,255,255,.7); backdrop-filter: blur(15px); border-radius: 30px; padding: 40px 35px; text-align: center; box-shadow: 0 12px 40px rgba(255,105,180,.12); transition: all .4s; position: relative; overflow: hidden; }
+  .friend-card::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 5px; background: linear-gradient(90deg, var(--rose), var(--lavender), var(--gold)); }
+  .friend-card:hover { transform: translateY(-10px); box-shadow: 0 25px 60px rgba(255,105,180,.2); }
+  .friend-avatar { width: 90px; height: 90px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 3rem; margin: 0 auto 20px; box-shadow: 0 8px 25px rgba(255,105,180,.2); animation: avatarFloat 4s ease-in-out infinite alternate; }
+  .avatar-omar { background: linear-gradient(135deg, #b3e5fc, #81d4fa); }
+  .avatar-alfa { background: linear-gradient(135deg, #ffb6c1, #ff69b4); }
+  @keyframes avatarFloat { from { transform: translateY(0) } to { transform: translateY(-8px) } }
+  .friend-name { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--text-dark); margin-bottom: 8px; font-weight: bold;}
+  .friend-title { font-size: .9rem; color: var(--rose-deep); margin-bottom: 18px; font-family: 'Amiri', serif;}
+  .friend-msg { font-family: 'Amiri', serif; font-size: 1.1rem; color: var(--text-dark); line-height: 1.8; margin-bottom: 20px;}
+  .proud-ribbon { display: inline-block; margin-top: 18px; background: linear-gradient(135deg, var(--rose-deep), var(--lavender)); color: white; border-radius: 50px; padding: 7px 20px; font-size: .9rem; font-weight: 600; font-family: 'Amiri', serif; box-shadow: 0 4px 15px rgba(255,105,180,.3); }
+
+  /* POETRY SECTION */
+  #poetry-section { padding: 100px 20px; background: linear-gradient(160deg, #fff8f0 0%, #ffe4e1 100%); }
+  .poetry-container { max-width: 1050px; margin: 0 auto; display: flex; flex-direction: column; gap: 30px; }
+  .poetry-card { background: rgba(255,255,255,.85); backdrop-filter: blur(10px); border: 1px solid var(--rose-light); border-radius: 20px; padding: 40px; text-align: center; box-shadow: var(--shadow); position: relative; overflow: hidden; flex: 1 1 300px; transition: transform .4s; }
+  .poetry-card:hover { transform: translateY(-5px); }
+  .poetry-card::before { content: '”'; position: absolute; top: -10px; right: 20px; font-size: 6rem; color: var(--rose-light); font-family: serif; opacity: 0.5; }
+  .poetry-card h3 { font-family: 'Amiri', serif; font-size: 1.5rem; color: var(--rose-deep); margin-bottom: 20px; font-weight: bold; }
+  .poetry-card p { font-family: 'Amiri', serif; font-size: 1.3rem; color: var(--text-dark); line-height: 2.2; font-weight: bold; }
+  
+  /* JOKES (SUDANESE) */
+  #jokes-section { padding: 100px 20px; background: linear-gradient(160deg, var(--white) 0%, #fff0f5 100%); }
+  .jokes-container { max-width: 800px; margin: 0 auto; }
+  .joke-card { background: rgba(255,255,255,.9); border: 1px solid rgba(255,182,193,.6); border-radius: 25px; padding: 35px 40px; margin-bottom: 20px; box-shadow: 0 6px 25px rgba(255,105,180,.1); transition: all .35s; position: relative; overflow: hidden; cursor: pointer; }
+  .joke-card::before { content: ''; position: absolute; top: 0; right: 0; width: 6px; height: 100%; background: linear-gradient(to bottom, var(--rose-deep), var(--gold)); border-radius: 0 25px 25px 0; }
+  .joke-card:hover { transform: translateX(-5px); box-shadow: 0 14px 40px rgba(255,105,180,.18); }
+  .joke-emoji { font-size: 2.2rem; margin-bottom: 12px; display: block; }
+  .joke-label { font-size: .9rem; color: var(--rose-deep); margin-bottom: 10px; font-family: 'Amiri', serif;}
+  .joke-text { font-family: 'Amiri', serif; font-size: 1.2rem; color: var(--text-dark); line-height: 1.8; font-weight: bold;}
+  .joke-punchline { margin-top: 15px; font-family: 'Amiri', serif; font-size: 1.1rem; color: #c71585; font-weight: 600; border-top: 1px solid var(--rose-light); padding-top: 15px; display: none; }
+  .joke-card.open .joke-punchline { display: block; animation: fadeInUp 0.4s ease forwards;}
+  .joke-hint { font-size: .85rem; color: var(--text-light); margin-top: 10px; font-family: 'Amiri', serif;}
+  .joke-spinner-btn { display: flex; align-items: center; gap: 12px; margin: 35px auto 0; background: linear-gradient(135deg, var(--gold), #ffb300); color: var(--text-dark); border: none; border-radius: 60px; padding: 16px 40px; font-size: 1.1rem; cursor: pointer; font-family: 'Amiri', serif; font-weight: 600; box-shadow: 0 8px 30px rgba(255,213,79,.4); transition: all .3s; }
+  .joke-spinner-btn:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(255,213,79,.5); }
+
+  /* QUESTIONS SECTION (NEW) */
+  #questions-section { padding: 100px 20px; background: linear-gradient(160deg, #f8f8ff 0%, #fff0f5 100%); }
+  .questions-container { max-width: 700px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px;}
+  .q-card { background: rgba(255,255,255,.9); padding: 35px 30px; border-radius: 20px; box-shadow: var(--shadow); text-align: center; border: 1px solid var(--rose-light); transition: transform 0.3s;}
+  .q-card:hover { transform: translateY(-5px); }
+  .q-text { font-family: 'Amiri', serif; font-size: 1.4rem; color: var(--text-dark); margin-bottom: 25px; font-weight:bold; line-height: 1.6;}
+  .q-btns { display: flex; justify-content: center; gap: 15px; }
+  .btn-yes, .btn-no { padding: 12px 35px; font-size: 1.2rem; border-radius: 50px; border: none; cursor: pointer; font-family: 'Amiri', serif; font-weight: bold; transition: .3s; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+  .btn-yes { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+  .btn-yes:hover { background: #c3e6cb; transform: scale(1.05); }
+  .btn-no { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+  .btn-no:hover { background: #f5c6cb; transform: scale(1.05); }
+  .q-result { margin-top: 20px; font-family: 'Amiri', serif; font-size: 1.2rem; font-weight: bold; display: none; padding: 10px; border-radius: 10px; animation: fadeInUp 0.4s ease forwards;}
+  .q-result.success { color: #155724; background: #d4edda; display: block; border: 1px solid #c3e6cb;}
+  .q-result.error { color: #721c24; background: #f8d7da; display: block; border: 1px solid #f5c6cb; animation: shake 0.4s ease-in-out;}
+  @keyframes shake { 0%, 100% {transform: translateX(0);} 25% {transform: translateX(-5px);} 75% {transform: translateX(5px);} }
+
+  /* WHATSAPP PERSONAL SPACE (NEW) */
+  #whatsapp-section { padding: 100px 20px; background: linear-gradient(160deg, #fff0f5 0%, #e6e6fa 100%); }
+  .wa-container { max-width: 600px; margin: 0 auto; text-align: center; }
+  #waText { width: 100%; height: 180px; padding: 25px; border-radius: 20px; border: 2px solid var(--rose-light); font-family: 'Amiri', serif; font-size: 1.3rem; resize: vertical; box-shadow: inset 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 25px; color: var(--text-dark); background: rgba(255,255,255,0.8); line-height: 1.8;}
+  #waText:focus { outline: none; border-color: var(--rose-deep); box-shadow: 0 0 15px rgba(255,105,180,.2); }
+  .wa-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: linear-gradient(135deg, #25D366, #128C7E); color: white; border: none; border-radius: 50px; padding: 16px 40px; font-size: 1.3rem; font-weight: bold; cursor: pointer; box-shadow: 0 8px 25px rgba(37,211,102,.3); transition: all .3s; font-family: 'Amiri', serif; width: 100%;}
+  .wa-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 35px rgba(37,211,102,.4); }
+
+  /* AFFIRMATIONS */
+  #affirmations { padding: 100px 20px; background: linear-gradient(160deg, #f8f8ff 0%, #ffe4e1 60%, #fff3e0 100%); }
+  .affirmation-stage { max-width: 700px; margin: 0 auto; text-align: center; }
+  .affirmation-wheel { width: 280px; height: 280px; margin: 0 auto 40px; position: relative; cursor: pointer; }
+  .wheel-ring { position: absolute; inset: 0; border-radius: 50%; border: 3px solid transparent; animation: ringPulse var(--s,4s) ease-in-out infinite; }
+  .ring1 { border-color: rgba(255,182,193,.6); --s: 3s }
+  .ring2 { inset: 15px; border-color: rgba(216,191,216,.5); --s: 4s; animation-delay: .5s }
+  .ring3 { inset: 30px; border-color: rgba(255,213,79,.4); --s: 5s; animation-delay: 1s }
+  @keyframes ringPulse { 0%, 100% { transform: scale(1); opacity: .7 } 50% { transform: scale(1.05); opacity: 1 } }
+  .wheel-center { position: absolute; inset: 45px; border-radius: 50%; background: linear-gradient(135deg, var(--rose-deep), #c71585, var(--lavender)); display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 10px 40px rgba(255,105,180,.35), 0 0 60px rgba(221,160,221,.3); transition: transform .3s; }
+  .wheel-center:hover { transform: scale(1.05); }
+  .wheel-icon { font-size: 3rem; margin-bottom: 5px; }
+  .wheel-label { font-size: 1rem; color: white; font-family: 'Amiri', serif;}
+  .affirmation-display { background: rgba(255,255,255,.9); border: 1px solid var(--glass-border); border-radius: 25px; padding: 35px 45px; box-shadow: var(--shadow); min-height: 130px; display: flex; align-items: center; justify-content: center; }
+  .affirmation-text { font-family: 'Amiri', serif; font-size: clamp(1.3rem, 3vw, 1.8rem); color: var(--text-dark); line-height: 1.8; text-align: center; transition: opacity .4s, transform .4s; font-weight: bold;}
+  .affirmation-text.fade { opacity: 0; transform: scale(.95); }
+
+  /* HAPPINESS BOX */
+  #happiness-section { padding: 100px 20px; background: linear-gradient(160deg, var(--white) 0%, #ffe4e1 40%, #e6e6fa 100%); }
+  .happiness-container { max-width: 520px; margin: 0 auto; text-align: center; position: relative; }
+  .gift-box { font-size: 7rem; cursor: pointer; display: inline-block; animation: floatGift 3s ease-in-out infinite; margin-bottom: 20px; user-select: none; filter: drop-shadow(0 15px 25px rgba(0,0,0,0.1)); transition: transform 0.3s;}
+  .gift-box:hover { transform: scale(1.1) rotate(3deg); animation: none; }
+  .gift-box.shake { animation: boxShake 0.5s ease-in-out; }
+  @keyframes floatGift { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+  @keyframes boxShake { 0%, 100% { transform: translateX(0) rotate(0); } 20% { transform: translateX(-10px) rotate(-10deg); } 40% { transform: translateX(10px) rotate(10deg); } 60% { transform: translateX(-10px) rotate(-10deg); } 80% { transform: translateX(10px) rotate(10deg); } }
+  .gift-message-box { background: rgba(255,255,255,0.9); border: 2px dashed var(--rose-deep); border-radius: 25px; padding: 30px; box-shadow: var(--shadow); opacity: 0; transform: translateY(30px) scale(0.9); transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); display: none; }
+  .gift-message-box.show { opacity: 1; transform: translateY(0) scale(1); display: block; }
+  .gift-message-text { font-family: 'Amiri', serif; font-size: 1.4rem; color: var(--text-dark); line-height: 1.8; font-weight: bold; }
+
+  /* FOOTER */
+  footer { background: linear-gradient(135deg, #4b0082, #2c0735); color: rgba(255,255,255,.8); text-align: center; padding: 60px 20px; position: relative; overflow: hidden; }
+  footer::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at center top, rgba(255,105,180,.2), transparent 70%); }
+  .footer-heart { font-size: 3rem; margin-bottom: 15px; display: block; animation: heartbeat 1.5s ease-in-out infinite; }
+  @keyframes heartbeat { 0%, 100% { transform: scale(1) } 14% { transform: scale(1.15) } 28% { transform: scale(1) } 42% { transform: scale(1.08) } }
+  .footer-text { font-family: 'Amiri', serif; font-size: 1.2rem; line-height: 1.8; position: relative; z-index: 1; }
+  .footer-name { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: bold; color: var(--rose); }
+
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media(max-width:768px) {
+    .nav-links { display: none }
+    .friends-wall { grid-template-columns: 1fr }
+    .affirmation-wheel { width: 220px; height: 220px }
+    .wheel-center { inset: 35px }
+    .joke-card { padding: 25px }
+  }
+  @media(min-width:769px) {
+    /* تعديل لترتيب الكروت الشعرية بجوار بعضها */
+    .poetry-container { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<audio id="asalaAudio" src="song.mp3" loop></audio>
+
+<div id="loader">
+  <div class="loader-stars" id="loaderStars"></div>
+  <div class="loader-moon"></div>
+  <div class="loader-text">مهما الليل طال، الصباح رباح والشمس بتشرق يا سمحة 🌅</div>
+  <div class="loader-name">أصالة ✨</div>
+  <div class="loader-bar"><div class="loader-progress"></div></div>
+</div>
+
+<canvas id="particles-canvas"></canvas>
+<div class="burst-container" id="burst"></div>
+
+<nav>
+  <div class="nav-logo">✨ مساحة أصالة السمحة</div>
+  <ul class="nav-links">
+    <li><a href="#friends-section">أصحابي</a></li>
+    <li><a href="#poetry-section">شعر ليك</a></li>
+    <li><a href="#questions-section">تحديات</a></li>
+    <li><a href="#jokes-section">نكات</a></li>
+    <li><a href="#whatsapp-section">مساحة خاصة</a></li>
+    <li><a href="#happiness-section">السعادة</a></li>
+  </ul>
+  <button class="music-btn" id="musicBtn">
+    <span id="musicIcon">🎵</span><span id="musicLabel">شغلي الموسيقى</span>
+  </button>
+</nav>
+
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🌸 مساحة اتعملت ليك براك بكل الحب</div>
+    <div class="hero-name">أصالة</div>
+    <h1 class="hero-title">إنتي أقوى وأسمح من ما متخيلة 💗</h1>
+    <p class="hero-sub">يا أصالة.. في كل لحظة بتقعي فيها، وفي كل مرة بتنتصري براك<br>خليك عارفة إنك ما براك في الدرب ده أبداً.</p>
+    
+    <div class="friends-badge">
+      <div class="friends-label">صحابك القراب ديل فخورين بيك شديد 💜</div>
+      <div class="friend-chip"><span>👦🏽</span> عمر</div>
+      <div class="friend-chip"><span>👧🏽</span> الفه</div>
+    </div>
+    <br>
+    <button class="proud-btn" id="proudBtn">💖 أنا فخورة بروحي الليلة</button>
+  </div>
+  <div class="scroll-indicator"><div class="scroll-line"></div>انزلي لتحت</div>
+</section>
+
+<div class="support-toast" id="supportToast"><p id="toastText"></p></div>
+
+<section id="friends-section">
+  <div class="section-header reveal">
+    <div class="section-tag">💜 السند الحقيقي</div>
+    <h2 class="section-title"><em>عمر</em> والفه<br>رافعين راسهم بيك للسما يا أصالة</h2>
+  </div>
+  <div class="friends-wall">
+    <div class="friend-card reveal">
+      <div class="friend-avatar avatar-omar">👦🏽</div>
+      <div class="friend-name">عمر</div>
+      <div class="friend-title">صاحبك الروح بالروح · دايماً في ضهرك</div>
+      <p class="friend-msg">يا أصالة.. والله الكلام ما بيكفي عشان يوصف قوتك دي. أنا بشوفك كل يوم بتعافري وتتبسمي رغم أي حاجة. أنا فخور بيك شديد فخر ما ليهو حدود 💙<br><br>أبقي عارفة إنك ما براك أبداً، أنا دايماً جنبك وفي ضهرك.</p>
+      <span class="proud-ribbon">💙 فخور بيك شديد يا أصالة</span>
+    </div>
+    <div class="friend-card reveal" style="transition-delay:.2s">
+      <div class="friend-avatar avatar-alfa">👧🏽</div>
+      <div class="friend-name">الفه</div>
+      <div class="friend-title">صحبتك الغالية · فردتك وروحك التانية</div>
+      
+      <p class="friend-msg">يا أصالة يا نبض القلب وأخت الروح.. مافي كلام بيوصف غلاوتك عندي، إنتي أقوى وأجمل زولة عرفتها. خليك دايماً واثقة إنو ضحكتك دي بتنور دنيتي، وأنا دايماً معاك خطوة بخطوة، كتفي في كتفك على الحلوة والمرة 🌸💖</p>
+      
+      <span class="proud-ribbon">🌸 فخورة بيك يا روحي</span>
+    </div>
+  </div>
+</section>
+
+<section id="poetry-section">
+  <div class="section-header reveal">
+    <div class="section-tag">🖋️ كلمات من جوه القلب</div>
+    <h2 class="section-title">شعر <em>لأصالة</em><br>غزل في جمالك وحلاوة روحك</h2>
+  </div>
+  <div class="poetry-container">
+    <div class="poetry-card reveal">
+      <h3>✨ في جمالك (غزل)</h3>
+      <p>
+        يا سمحة زي قمر العشا<br>
+        يا راقية في طبعك كمان<br>
+        عيونك فيها سر الفرح<br>
+        وضحكتك بتداوي الأحزان<br>
+        خطوتك زي نغم الوتر<br>
+        وطلتك بتجيب الأمان.
+      </p>
+    </div>
+    <div class="poetry-card reveal" style="transition-delay:.2s">
+      <h3>🤍 في طيبة قلبك</h3>
+      <p>
+        قلبك أبيض زي سحاب شايل مطر<br>
+        روحك السمحة بتجبر كل خاطر لو انكسر<br>
+        طبعك الهادي وحنيتك بتخلي أي زول ينبهر<br>
+        يا أصيلة في كل موقف، معدنك دايماً ظهر.
+      </p>
+    </div>
+    <div class="poetry-card reveal" style="transition-delay:.4s">
+      <h3>🌸 عن حلاوة روحك</h3>
+      <p>
+        الجمال ما بس ملامح، الجمال روحك دي ذاتها<br>
+        كل كلمة تقوليها، بتدي للدنيا حلاتها<br>
+        يا البتوزعي في التبسم، والقلوب إنتي حياتها<br>
+        طيبة الأصل المعتق، فيك بتظهر كل صفاتها.
+      </p>
+    </div>
+    <div class="poetry-card reveal" style="transition-delay:.6s">
+      <h3>🌟 نور طلتك</h3>
+      <p>
+        العيون فيها الحكاوي، والوشي الباسم بشارة<br>
+        نور طلتك بيضوي، زي قمر في عز مداره<br>
+        الرقة فيك طبع أصيل، والذوق إنتي مساره<br>
+        يا أصالة إنتي لوحة، رسمها الخالق بمهارة.
+      </p>
+    </div>
+    <div class="poetry-card reveal" style="transition-delay:.8s">
+      <h3>💪🏽 في قوتك (تحفيز)</h3>
+      <p>
+        ما تتهزي لو ريح الزمان اشتدت<br>
+        إنتي جبل ما بتهدو الرياح لو هبت<br>
+        خطواتك واثقة وروحك أبية ما لانت<br>
+        يا أصالة إنتي شمس، والشموس ما غابت<br>
+        عافري وواصلي، أحلامك قرّبت بانت.
+      </p>
+    </div>
+  </div>
+</section>
+<!-- الفكرة 3: متتبع المزاج -->
+<section id="mood-section">
+  <div class="section-header reveal">
+    <div class="section-tag">🎭 إحساسك شنو هسي؟</div>
+    <h2 class="section-title">شاركينا <em>مزاجك</em> الليلة</h2>
+    <p style="color:var(--text-mid);margin-top:10px;font-size:1.1rem;font-family:'Amiri'">اضغطي على الإيموجي اللي بيعبر عن إحساسك هسي</p>
+  </div>
+  <div class="mood-container reveal">
+    <div class="mood-emojis">
+      <button class="mood-btn" data-mood="happy">😄<span class="mood-label">مبسوطة</span></button>
+      <button class="mood-btn" data-mood="sad">🥺<span class="mood-label">مخنوقة شوية</span></button>
+      <button class="mood-btn" data-mood="tired">😫<span class="mood-label">مرهقة</span></button>
+      <button class="mood-btn" data-mood="proud">😎<span class="mood-label">فخورة ومسيطرة</span></button>
+    </div>
+    <div id="mood-message" class="mood-message-box"></div>
+  </div>
+</section>
+
+<!-- الفكرة 7: شهادة التقدير -->
+<section id="certificate-section">
+  <div class="section-header reveal">
+    <div class="section-tag">📜 توثيق رسمي لحلاتك</div>
+    <h2 class="section-title">شهادة <em>تقدير</em> لأصالة</h2>
+  </div>
+  <div class="cert-wrapper reveal">
+    <!-- هذا هو المربع الذي سيتم تحويله لصورة -->
+    <div id="certificate-box" class="certificate-box">
+      <div class="cert-inner">
+        <div class="cert-logo">✨</div>
+        <h3 class="cert-title">شهـادة تقـدير ومحبـة</h3>
+        <p class="cert-text">
+          تشهد "إدارة الأصحاب" بأن الصديقة الغالية<br>
+          <span class="cert-name">أصـالـة</span><br>
+          هي أسمح، وأقوى، وأحن زولة في الدنيا، وأنها قادرة على تجاوز أي صعب بابتسامتها الساحرة وروحها الجميلة.
+        </p>
+        <div class="cert-signatures">
+          <div>
+            <span class="sign-name">عمر</span>
+            <span class="sign-title">صديق الروح</span>
+          </div>
+          <div>
+            <span class="sign-name">الفه</span>
+            <span class="sign-title">أخت القلب</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br>
+    <button id="downloadCertBtn" class="wa-btn" style="background: linear-gradient(135deg, var(--rose-deep), var(--lavender)); max-width: 300px; margin: 0 auto; display: flex;">
+      ⬇️ حملي شهادتك
+    </button>
+  </div>
+</section>
+
+<section id="questions-section">
+  <div class="section-header reveal">
+    <div class="section-tag">💡 تحدي القوة</div>
+    <h2 class="section-title">أسئلة <em>لأصالة</em><br>جاوبي بصراحة من جوة قلبك</h2>
+  </div>
+  <div class="questions-container" id="quizContainer">
+    </div>
+</section>
+
+<section id="jokes-section">
+  <div class="section-header reveal">
+    <div class="section-tag">😂 عشان الضحكة السمحة تدوّي</div>
+    <h2 class="section-title">نكات <em>سودانية</em><br>تخلّيك تضحكي من جوه قلبك</h2>
+    <p style="color:var(--text-mid);margin-top:10px;font-size:1.1rem;font-family:'Amiri'">اضغطي على النكتة عشان تشوفي الرد 😄</p>
+  </div>
+  <div class="jokes-container">
+    <div id="jokesList"></div>
+    <button class="joke-spinner-btn" id="randomJokeBtn">🎲 جيبي نكات تانية</button>
+  </div>
+</section>
+
+<section id="affirmations">
+  <div class="section-header reveal">
+    <div class="section-tag">💫 طاقة إيجابية لروحك</div>
+    <h2 class="section-title">رسائل <em>لأصالة</em><br>اضغطي واستلمي رسالتك</h2>
+  </div>
+  <div class="affirmation-stage reveal">
+    <div class="affirmation-wheel" id="affirmWheel">
+      <div class="wheel-ring ring1"></div>
+      <div class="wheel-ring ring2"></div>
+      <div class="wheel-ring ring3"></div>
+      <div class="wheel-center">
+        <div class="wheel-icon">✨</div>
+        <div class="wheel-label">اضغطي هنا</div>
+      </div>
+    </div>
+    <div class="affirmation-display">
+      <p class="affirmation-text" id="affirmText">اضغطي على الدائرة عشان تستلمي رسالة مخصوصة ليك يا أصالة 💗</p>
+    </div>
+  </div>
+</section>
+
+<section id="whatsapp-section">
+  <div class="section-header reveal">
+    <div class="section-tag">📝 فضفضة لروحك</div>
+    <h2 class="section-title">مساحة <em>خاصة</em> بيك</h2>
+    <p style="color:var(--text-mid);margin-top:10px;font-size:1.2rem;font-family:'Amiri';font-weight:bold;">اكتبي رسالة تحفيز أو فضفضة لنفسك، وارسلينها لشاتك في الواتساب عشان ترجعي تقريها وتتذكري قوتك.</p>
+  </div>
+  <div class="wa-container reveal">
+    <textarea id="waText" placeholder="اكتبي هنا كل الحاسة بيهو والعايزة تقوليهو لنفسك يا أصالة..."></textarea>
+    <button id="waSendBtn" class="wa-btn">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16"><path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/></svg>
+      أرسليها لواتسابك 💬
+    </button>
+  </div>
+</section>
+
+<section id="happiness-section">
+  <div class="section-header reveal">
+    <div class="section-tag">🎁 مفاجأة صغيرة</div>
+    <h2 class="section-title">صندوق <em>السعادة</em></h2>
+    <p style="color:var(--text-mid);margin-top:10px;font-size:1.1rem;font-family:'Amiri'">اضغطي على الصندوق عشان تشوفي المكتوب جوه</p>
+  </div>
+  <div class="happiness-container reveal">
+    <div class="gift-box" id="giftBox">🎁</div>
+    <div class="gift-message-box" id="giftMessageBox">
+      <p class="gift-message-text" id="giftMessageText"></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-heart">💗</span>
+  <div class="footer-text">
+    المساحة دي اتعملت بي كل الحب لـ <span class="footer-name">أصالة</span><br>
+    خليك دايماً متذكرة.. إنتي مالية مركزك، سمحة، وقوية 🌅<br>
+    <span style="font-size:1.1rem; font-weight:bold; color:var(--gold);">عمر والفه فخورين بيك دايماً 💜</span>
+  </div>
+</footer>
+
+<script>
+// SCROLL REVEAL
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+}, {threshold: .1});
+
+// DATA
+const affirmations = [
+  "يا أصالة.. إنتي نعمة في حياة أي زول بعرفك 💗",
+  "قوتك دي ما ليها حدود، حتى لو ما حاسة بيها هسي ✨",
+  "إنتي بتستاهلي كل الخير والفرح، من غير أي شروط 🌸",
+  "يا أصالة.. طلتك بتنوّر الضلام 🌟",
+  "عمر وألفة فخورين بيك كل يوم أكتر من القبلو 💙",
+  "إنتي أسمح من الشايفاهو في المراية.. بكتير 🦋",
+  "روحك السمحة دي بتستاهل كل الراحة والأمان 💜",
+  "حتى في أضعف حالاتك إنتي بتثبتي إنك ما بتستسلمي 🌺",
+  "إنتي مالية العين ومالية مكانك.. ما تنسي الكلام ده 💖",
+  "ضحكتك بتسوى الدنيا دي كلها وما فيها يا أصالة 🌈"
+];
+
+const sudaneseJokes = [
+  {emoji:"😂", label:"نكتة", q:"ليه السوداني ما بحب يشتغل بالليل؟", a:"عشان الظلام بيقول ليهو: 'يا زول تعال نستنى الصباح سوا!' 😄"},
+  {emoji:"🤣", label:"نكتة", q:"مسطول سوداني سألوه: أيهما أطول الليل ولا النهار؟", a:"قال ليهم: والله على حسب الرصيد اللي في التلفون! 😂"},
+  {emoji:"😄", label:"نكتة", q:"ليه السوداني بشرب الشاي وهو حار نار حتى في الصيف؟", a:"قال: الشاي حار والجو حار.. يجوا يتشاكلوا في البطن والمعدة ترتاح! 🍵😂"},
+  {emoji:"🤪", label:"نكتة", q:"سوداني مشى للدكتور قال ليهو: يا دكتور أنا كل ما أنوم بحلم إني بلعب كورة!", a:"الدكتور قال ليهو: طيب الليلة ما تنوم.. قال ليهو: مجنون إنت؟ الليلة النهائي! 😅"},
+  {emoji:"😆", label:"نكتة", q:"مسطول لقى كنز، قال: الحمد لله.. بس باقي الخريطة عشان أعرف أدسّه وين! 😂", a:"والله صدق!"},
+  {emoji:"🤭", label:"نكتة", q:"واحد سوداني مشى المطعم قال للجرسون: عندكم طلبات سريعة؟", a:"الجرسون قال ليهو: أيوا.. قال ليهو: طيب جيب لي واحد (يلا بسرعة)! 😂"},
+];
+
+const toasts = [
+  "أصالة الرهيبة! إحنا فخورين بيك شديد 💗",
+  "أتبسمي يا أصالة.. إنتي محبوبة من الكل 🌟",
+  "عمر والفه رافعين راسهم بيك هسي! 💙🌸",
+  "قلبك الأبيض ده بيستاهل كل الفرح 💜",
+  "الليلة وكل يوم.. أصالة هي الأسمح 🦋",
+];
+
+// LOADER
+const loader = document.getElementById('loader'), loaderStars = document.getElementById('loaderStars');
+for(let i=0; i<80; i++){
+  const s = document.createElement('div');
+  s.className = 'loader-star';
+  s.style.cssText = `left:${Math.random()*100}%; top:${Math.random()*100}%; --d:${2+Math.random()*4}s; animation-delay:${Math.random()*3}s`;
+  loaderStars.appendChild(s);
+}
+setTimeout(() => loader.classList.add('hidden'), 3200);
+
+// PARTICLES
+const canvas = document.getElementById('particles-canvas'), ctx = canvas.getContext('2d');
+let particles = [];
+function resizeCanvas(){ canvas.width=window.innerWidth; canvas.height=window.innerHeight; }
+resizeCanvas(); window.addEventListener('resize', resizeCanvas);
+const pColors = ['rgba(255,182,193,','rgba(216,191,216,','rgba(255,213,79,'];
+class Particle {
+  constructor(){ this.reset(); }
+  reset(){ this.x = Math.random()*canvas.width; this.y = Math.random()*canvas.height; this.r = Math.random()*4+1; this.vx = (Math.random()-.5)*.4; this.vy = -Math.random()*.6-.2; this.alpha = Math.random()*.5+.1; this.c = pColors[Math.floor(Math.random()*pColors.length)]; this.life = 0; this.maxLife = 200+Math.random()*200; }
+  update(){ this.x+=this.vx; this.y+=this.vy; this.life++; if(this.y<-10 || this.life>this.maxLife) this.reset(); }
+  draw(){ ctx.beginPath(); ctx.arc(this.x, this.y, this.r, 0, Math.PI*2); ctx.fillStyle = this.c+this.alpha+')'; ctx.fill(); }
+}
+for(let i=0; i<50; i++) particles.push(new Particle());
+function animateParticles(){ ctx.clearRect(0,0,canvas.width,canvas.height); particles.forEach(p=>{p.update(); p.draw();}); requestAnimationFrame(animateParticles); }
+animateParticles();
+
+// BURST EFFECT
+const burstContainer = document.getElementById('burst');
+function spawnBurst(x, y){
+  const emojis = ['💗','💕','✨','🌸','💜','🦋','🌟','💖'];
+  for(let i=0; i<25; i++){
+    const el = document.createElement('div');
+    el.className = 'burst-particle';
+    const angle = Math.random()*Math.PI*2, dist = 80+Math.random()*220;
+    el.style.cssText = `left:${x}px; top:${y}px; --tx:${Math.cos(angle)*dist}px; --ty:${Math.sin(angle)*dist}px; --r:${Math.random()*720-360}deg; animation-delay:${Math.random()*.2}s`;
+    el.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    burstContainer.appendChild(el);
+    setTimeout(()=>el.remove(), 1800);
+  }
+}
+
+// PROUD BTN
+const proudBtn = document.getElementById('proudBtn'), toastEl = document.getElementById('supportToast'), toastTextEl = document.getElementById('toastText');
+let toastTimer;
+proudBtn.addEventListener('click', ()=>{
+  const rect = proudBtn.getBoundingClientRect();
+  spawnBurst(rect.left+rect.width/2, rect.top+rect.height/2);
+  toastTextEl.textContent = toasts[Math.floor(Math.random()*toasts.length)];
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>toastEl.classList.remove('show'), 3500);
+});
+
+// BACKGROUND MUSIC TOGGLE
+const asalaAudio = document.getElementById('asalaAudio');
+const musicBtn = document.getElementById('musicBtn');
+const musicIcon = document.getElementById('musicIcon');
+const musicLabel = document.getElementById('musicLabel');
+let isMusicPlaying = false;
+
+musicBtn.addEventListener('click', () => {
+  if (isMusicPlaying) {
+    asalaAudio.pause();
+    musicIcon.textContent = '🎵';
+    musicLabel.textContent = 'شغلي الموسيقى';
+    musicBtn.classList.remove('playing');
+  } else {
+    asalaAudio.play().catch(e => alert("عليك الله اتأكدي إنو ملف song.mp3 موجود في المجلد"));
+    musicIcon.textContent = '⏸';
+    musicLabel.textContent = 'وقفي الموسيقى';
+    musicBtn.classList.add('playing');
+  }
+  isMusicPlaying = !isMusicPlaying;
+});
+
+// QUESTIONS (QUIZ) LOGIC
+const quizQuestions = [
+  { q: "هل إنتي فخورة بنفسك الليلة ومقدرة قوتك دي؟", correct: "yes", successMsg: "عفارم عليك! دي أصالة البنعرفها وبنفتخر بيها 👏🏽" },
+  { q: "هل بتخلي الظروف الصعبة تكسرك أو تغير طبعك السمح؟", correct: "no", successMsg: "أكيد لا! إنتي جبل ما بتهزه ريح يا السمحة 💪🏽" },
+  { q: "هل متأكدة إنك زولة استثنائية وبتستاهلي كل الحب الفوق ده؟", correct: "yes", successMsg: "يا سلام عليك! الثقة دي أحلى حاجة فيك ✨" },
+  { q: "هل حتستسلمي لحاجة زعلتك اليوم؟", correct: "no", successMsg: "كفو! ضحكتك لازم تفضل منورة دايماً 🌸" }
+];
+
+const quizContainer = document.getElementById('quizContainer');
+quizQuestions.forEach((item, index) => {
+  const div = document.createElement('div');
+  div.className = 'q-card reveal';
+  div.innerHTML = `
+    <div class="q-text">${item.q}</div>
+    <div class="q-btns">
+      <button class="btn-yes" onclick="handleAnswer(${index}, 'yes', this)">نعم</button>
+      <button class="btn-no" onclick="handleAnswer(${index}, 'no', this)">لا</button>
+    </div>
+    <div class="q-result" id="q-res-${index}"></div>
+  `;
+  quizContainer.appendChild(div);
+  observer.observe(div);
+});
+
+window.handleAnswer = function(index, answer, btn) {
+  const resDiv = document.getElementById(`q-res-${index}`);
+  resDiv.classList.remove('success', 'error');
+  
+  if (answer === quizQuestions[index].correct) {
+    resDiv.textContent = quizQuestions[index].successMsg;
+    resDiv.classList.add('success');
+    // إطلاق مؤثرات النجاح
+    const rect = btn.getBoundingClientRect();
+    spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+  } else {
+    resDiv.textContent = "جاوبي صح يا صلصل 😠";
+    resDiv.classList.add('error');
+    // تنبيه صوتي / مرئي خفيف
+    alert("جاوبي صح يا صلصل! 😠");
+  }
+};
+
+
+// JOKES
+const jokesList = document.getElementById('jokesList');
+function renderJokes(arr){
+  jokesList.innerHTML = '';
+  arr.forEach(j => {
+    const c = document.createElement('div');
+    c.className = 'joke-card reveal';
+    c.innerHTML = `<span class="joke-emoji">${j.emoji}</span><div class="joke-label">${j.label}</div><div class="joke-text">${j.q}</div><div class="joke-punchline">${j.a}</div><div class="joke-hint">🔍 اضغطي عشان تشوفي الرد</div>`;
+    c.addEventListener('click', ()=>{
+      c.classList.toggle('open');
+      c.querySelector('.joke-hint').style.display = c.classList.contains('open') ? 'none' : 'block';
+    });
+    jokesList.appendChild(c);
+    observer.observe(c);
+  });
+}
+renderJokes(sudaneseJokes.slice(0, 3));
+document.getElementById('randomJokeBtn').addEventListener('click', ()=>{
+  const s = [...sudaneseJokes].sort(() => Math.random() - .5);
+  renderJokes(s.slice(0, 3));
+});
+
+// AFFIRMATIONS
+const affirmWheel = document.getElementById('affirmWheel'), affirmText = document.getElementById('affirmText');
+let affirmIdx = 0;
+affirmWheel.addEventListener('click', ()=>{
+  affirmText.classList.add('fade');
+  setTimeout(()=>{
+    affirmIdx = (affirmIdx+1)%affirmations.length;
+    affirmText.textContent = affirmations[affirmIdx];
+    affirmText.classList.remove('fade');
+  }, 400);
+});
+
+// WHATSAPP PERSONAL SPACE
+const waSendBtn = document.getElementById('waSendBtn');
+const waText = document.getElementById('waText');
+waSendBtn.addEventListener('click', () => {
+  const text = waText.value.trim();
+  if(!text) {
+     alert('اكتبي حاجة أول يا أصالة عشان ترسليها لنفسك 📝');
+     return;
+  }
+  // ترميز النص ليناسب الرابط
+  const encodedText = encodeURIComponent(text);
+  // رابط الواتساب مدمج بالرقم المطلوب (+249116675646)
+  const waUrl = `https://wa.me/249116675646?text=${encodedText}`;
+  window.open(waUrl, '_blank');
+});
+
+// HAPPINESS BOX LOGIC
+const giftBox = document.getElementById('giftBox');
+const giftMessageBox = document.getElementById('giftMessageBox');
+const giftMessageText = document.getElementById('giftMessageText');
+
+const boxMessages = [
+  "يا أصالة، ما تنسي إنو قلبك الأبيض ده أسمح حاجة فيك 🤍",
+  "أتبسمي.. في ناس يومها بيبدأ بضحكتك دي ✨",
+  "إنتي بتقدري تصلي لأحلامك، حبة حبة وخطوة خطوة 🌸",
+  "أي تعب مريتي بيهو خلاك أقوى وأوعى 💪🏽",
+  "دلعي روحك الليلة، الدنيا دي أسمح بوجودك 🦋",
+  "إنتي ما زولة عادية، إنتي زولة استثنائية في كل تفاصيلك 🌟"
+];
+
+giftBox.addEventListener('click', () => {
+  giftBox.classList.add('shake');
+  setTimeout(() => giftBox.classList.remove('shake'), 500);
+  
+  giftMessageBox.classList.remove('show');
+  
+  setTimeout(() => {
+    const randomMsg = boxMessages[Math.floor(Math.random() * boxMessages.length)];
+    giftMessageText.textContent = randomMsg;
+    giftMessageBox.classList.add('show');
+    
+    const rect = giftBox.getBoundingClientRect();
+    spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+  }, 300);
+});
+
+// START OBSERVER ON ELEMENTS
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+window.addEventListener('scroll', ()=>{
+  document.querySelector('nav').style.boxShadow = window.scrollY>50 ? '0 4px 30px rgba(255,105,180,.12)' : 'none';
+});
+// --- لوجيك متتبع المزاج ---
+const moodBtns = document.querySelectorAll('.mood-btn');
+const moodMessageBox = document.getElementById('mood-message');
+
+const moodResponses = {
+  happy: "يا سلام على الضحكة السمحة! ربنا يديم عليك الفرحة دي يا أصالة، إنتي بتستاهلي كل زاوية من زوايا السعادة دي 💖",
+  sad: "معليش يا سمحة.. مهما كان اللي مزعلك، حيمر وتفضلي إنتي أقوى منو. عمر وألفة جنبك وما حيسيبوك، أبكي لو عايزة بس ما تفقدي ابتسامتك 🌸",
+  tired: "عارفين إنو المعافرة متعبة.. أرتاحي شوية الليلة، أعملي ليك كباية شاي وافصلي من الدنيا. إنتي عملتي العليك وزيادة ☕💜",
+  proud: "يااا زولة! عفارم عليك والله.. إنتي فعلاً بتستاهلي تكوني فخورة بروحك، كملي في طريقك واكسري الدنيا نحن وراك بنصفق ليك 👏🏽✨"
+};
+
+moodBtns.forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    // إزالة التأثير من كل الأزرار
+    moodBtns.forEach(b => b.style.transform = 'scale(1)');
+    // إضافة التأثير للزر المضغوط
+    btn.style.transform = 'scale(1.1)';
+    
+    const mood = btn.getAttribute('data-mood');
+    moodMessageBox.textContent = moodResponses[mood];
+    
+    // إعادة تنشيط الأنيميشن
+    moodMessageBox.classList.remove('show');
+    void moodMessageBox.offsetWidth; // Trigger reflow
+    moodMessageBox.classList.add('show');
+
+    // إطلاق مؤثرات الفرح لو كان المزاج سعيد أو فخور
+    if(mood === 'happy' || mood === 'proud') {
+      const rect = btn.getBoundingClientRect();
+      spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    }
+  });
+});
+
+// --- لوجيك تحميل شهادة التقدير ---
+document.getElementById('downloadCertBtn').addEventListener('click', function() {
+  const certBox = document.getElementById('certificate-box');
+  const btn = this;
+  
+  // تغيير نص الزر أثناء التحميل
+  const originalText = btn.innerHTML;
+  btn.innerHTML = '⏳ جاري التحضير...';
+  
+  // استخدام html2canvas لالتقاط صورة للشهادة
+  html2canvas(certBox, {
+    scale: 2, // لزيادة جودة الصورة
+    backgroundColor: '#ffffff'
+  }).then(canvas => {
+    // تحويل الكانفاس إلى رابط صورة
+    const image = canvas.toDataURL("image/png");
+    
+    // إنشاء رابط وهمي للتحميل
+    const link = document.createElement('a');
+    link.href = image;
+    link.download = 'شهادة_تقدير_أصالة.png';
+    link.click();
+    
+    // إرجاع الزر لحالته الطبيعية وإطلاق مؤثرات
+    btn.innerHTML = '✅ تم التحميل بنجاح!';
+    const rect = btn.getBoundingClientRect();
+    spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    
+    setTimeout(() => {
+      btn.innerHTML = originalText;
+    }, 3000);
+  }).catch(err => {
+    console.error("خطأ في تحميل الشهادة: ", err);
+    btn.innerHTML = '❌ حصل خطأ، جربي تاني';
+    setTimeout(() => btn.innerHTML = originalText, 3000);
+  });
+});
+</script>
+/* تنسيقات متتبع المزاج */
+  #mood-section { padding: 80px 20px; background: linear-gradient(160deg, #fff0f5 0%, #fff 100%); }
+  .mood-container { max-width: 600px; margin: 0 auto; text-align: center; }
+  .mood-emojis { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 30px; }
+  .mood-btn { background: rgba(255,255,255,0.8); border: 2px solid var(--rose-light); border-radius: 20px; padding: 20px; font-size: 3rem; cursor: pointer; transition: all 0.3s; display: flex; flex-direction: column; align-items: center; gap: 10px; width: 120px; box-shadow: var(--shadow); }
+  .mood-btn:hover { transform: translateY(-5px) scale(1.05); border-color: var(--rose-deep); box-shadow: 0 15px 30px rgba(255,105,180,0.2); }
+  .mood-label { font-size: 1rem; font-family: 'Amiri', serif; color: var(--text-dark); font-weight: bold; }
+  .mood-message-box { background: linear-gradient(135deg, var(--lavender-light), var(--rose-light)); border-radius: 20px; padding: 25px; font-family: 'Amiri', serif; font-size: 1.3rem; color: var(--text-dark); font-weight: bold; display: none; border: 1px solid var(--lavender); animation: fadeInUp 0.5s ease forwards; line-height: 1.6;}
+  .mood-message-box.show { display: block; }
+
+  /* تنسيقات شهادة التقدير */
+  #certificate-section { padding: 100px 20px; background: linear-gradient(160deg, #f8f8ff 0%, #ffe4e1 100%); }
+  .cert-wrapper { max-width: 700px; margin: 0 auto; text-align: center; }
+  .certificate-box { background: white; padding: 15px; border-radius: 10px; box-shadow: 0 15px 40px rgba(0,0,0,0.1); position: relative; margin-bottom: 30px; background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffb6c1' fill-opacity='0.15' fill-rule='evenodd'/%3E%3C/svg%3E"); }
+  .cert-inner { border: 4px double var(--rose-deep); padding: 40px 30px; border-radius: 5px; position: relative; background: rgba(255,255,255,0.9); }
+  .cert-logo { font-size: 3rem; margin-bottom: 10px; }
+  .cert-title { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--text-dark); margin-bottom: 25px; border-bottom: 2px solid var(--rose-light); padding-bottom: 10px; display: inline-block; }
+  .cert-text { font-family: 'Amiri', serif; font-size: 1.4rem; color: var(--text-dark); line-height: 2; margin-bottom: 40px; }
+  .cert-name { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--rose-deep); font-weight: bold; margin: 10px 0; display: inline-block; text-shadow: 2px 2px 4px rgba(255,105,180,0.2); }
+  .cert-signatures { display: flex; justify-content: space-around; margin-top: 30px; font-family: 'Amiri', serif; border-top: 1px solid var(--glass-border); padding-top: 20px;}
+  .sign-name { display: block; font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--text-mid); font-style: italic; font-weight: bold; }
+  .sign-title { display: block; font-size: 1rem; color: var(--text-dark); }
+</body>
+</html>
